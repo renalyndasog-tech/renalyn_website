@@ -1,0 +1,685 @@
+/*  import google fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+/* custom scroll bar */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f2e5ff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #f2e5ff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #f2e5ff;
+}
+
+/* all similar content styling codes */
+
+section{
+    padding: 100px 0;
+    background-color: #f2e5ff;
+}
+
+.max-width{
+    max-width: 1300px;
+    padding: 0 80px;
+    margin: auto;
+}
+
+.about, .gallery, .contact, footer{
+    font-family: 'Poppins', sans-serif;
+}
+
+.about .about-content,
+.gallery .gallery-content,
+.contact .contact-content{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+section .title{
+    position: relative;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 500;
+    margin-bottom: 60px;
+    padding-bottom: 20px;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+section .title::before{
+    content: "";
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    width: 180px;
+    height: 3px;
+    background: #ee00ff;
+    transform: translateX(-50%);
+}
+
+section .title::after{
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    font-size: 20px;
+    color: #ee00ff;
+    padding: 0 5px;
+    background: #faf5ff;
+}
+
+/* navbar styling */
+
+.navbar{
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+    padding: 30px 0;
+    font-family: 'Ubuntu', sans-serif;
+}
+/* Style for active link */
+.menu-btn.active {
+    color: red; /* Change to your desired active color */
+  }
+  
+  /* Active line style */
+  .active-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px; /* Adjust the height of the line */
+    background-color: red; /* Change to your desired active color */
+    transition: width 0.3s ease; /* Optional: Add a smooth transition effect */
+  }
+
+.navbar.sticky{
+    padding: 15px 0;
+    background: #ee00ff;
+}
+
+.navbar .max-width{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .logo a{
+    color: #ff11df;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.navbar .menu li{
+    list-style: none;
+    display: inline-block;
+}
+
+.navbar .menu li a{
+    display: block;
+    color: #ff11df;
+    font-size: 20px;
+    font-weight: 500;
+    margin-left: 25px;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.navbar .menu li a:hover{
+    color: black;
+}
+
+.navbar.sticky .menu li a:hover{
+    color: #fff;
+}
+
+/* ===== LOGOUT BUTTON STYLE ===== */
+.logout-btn{
+    color: #ff11df;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-block;
+    align-items: right;
+    gap: 5px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover{
+    background: black;
+}
+
+/* menu btn styling */
+
+.menu-btn{
+    color: var(--primary-color);
+    font-size: 25px;
+    cursor: pointer;
+    display: none;
+}
+
+.scroll-up-btn{
+    position: fixed;
+    height: 45px;
+    width: 42px;
+    background: black;
+    right: 30px;
+    bottom: 10px;
+    text-align: center;
+    line-height: 45px;
+    color:#faf5ff;
+    z-index: 9999;
+    font-size: 30px;
+    border-radius: 6px;
+    border-bottom-width: 2px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.scroll-up-btn.show{
+    bottom: 30px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.scroll-up-btn:hover{
+    filter: brightness(90%);
+}
+
+
+/* home section styling */
+
+.home{
+    display: flex;
+    height: 100vh;
+    min-height: 500px;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+.home .max-width{
+ display: flex;
+ align-items: center;
+}
+
+/* Push image to the far right */
+.right {
+    margin-left: auto;  /* 🔥 THIS forces it to the right */
+}
+
+.right img {
+    width: 300px;
+    height: 300px;
+    border-radius: 70%;
+    object-fit: cover;
+}
+
+.home .home-content .text-1{
+    font-size: 27px;
+    color: #000;
+}
+
+.home .home-content .text-2{
+    font-size:75px;
+    font-weight: 600;
+    margin-left: 3px;
+    color: #ff11df;
+}
+.home .home-content .text-3{
+    font-size: 20px;
+    margin: 5px 0;
+    color: #000
+}
+
+.home .home-content a{
+    display: inline-block;
+    background: #ff11df;
+    color: #fff;
+    font-size: 25px;
+    padding: 12px 36px;
+    margin-top: 20px;
+    font-weight: 400;
+    border-radius: 6px;
+    border: 2px solid #ff11df;
+    transition: all 0.3s ease;
+}
+
+.home .home-content a:hover{
+    color: #ff11df;
+    background: none;
+}
+
+
+/* about section styling */
+
+.about .title::after{
+    content: "who i am";
+}
+
+.about .about-content .left{
+    width: 45%;
+}
+
+.about .about-content .left img{
+    height: 400px;
+    width: 400px;
+    object-fit: cover;
+    border-radius: 6px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 8px #ff11df;
+}
+
+.about .about-content .left img{
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px #ff11df;
+    opacity: 0.8;
+}
+
+.about .about-content .right{
+    width: 55%;
+}
+
+.about .about-content .right .text{
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.about .about-content .right .text span{
+    color: #ff11df;
+}
+
+.about .about-content .right p{
+    text-align: justify;
+}
+
+.about .about-content .right h2{
+    text-align: justify;
+}
+.about .about-content .right a{
+    display: inline-block;
+    background: #ff11df;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+    padding: 10px 30px;
+    margin-top: 20px;
+    border-radius: 6px;
+    border: 2px solid #ff11df;
+    transition: all 0.3s ease;
+}
+
+.about .about-content .right a:hover{
+    color: #ff11df;
+    background: none;
+}
+
+.about .about-content .right .button{
+    color: #fff;
+    background-color: #ff11df;
+}
+
+
+
+/* gallery section */
+
+
+
+.gallery {
+    text-align: center;
+}
+
+.gallery .title {
+    margin-bottom: 40px;
+    font-size: 2em;
+}
+
+.gallery-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gallery-content h1, .gallery-content h2 {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.gallery-content .image {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gallery-content .image img {
+    width: calc(25% - 20px);
+    margin: 10px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 8px #ff11df;
+}
+
+.gallery-content .image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px #ff11df;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    max-width: 80%;
+    max-height: 80%;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+
+/* contact section styling */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins' sans-serif;
+}
+
+.contact-container{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+     background: linear-gradient(#f2e5ff,#f2e5ff);
+}
+
+.contact-left{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+}
+
+.contact-left-title h2{
+    font-weight: 600;
+    color: #000;
+    font-size: 40px;
+    margin-bottom: 5px;
+}
+
+.contact-left-title hr{
+    border: none;
+    width: 120px;
+    height: 5px;
+    background-color: #000;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.contact-inputs{
+    width: 400px;
+    height: 50px;
+    border: none;
+    outline: none;
+    padding-left: 25px;
+    font-weight: 500;
+    color: #000;
+    border-radius: 50px;
+}
+
+.contact-left textarea{
+    height: 140px;
+    padding-top: 15px;
+    border-radius: 20px;
+}
+
+.contact-inputs:focus{
+    border: 2px solid #ff11df;
+}
+
+.contact-inputs::placeholder{
+    color: #ff11df;
+}
+
+.contact-left button{
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    font-size: 16px;
+    color: #fff;
+    gap: 10px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(#ff11df, #ff11df);
+    cursor: pointer;
+
+
+}
+
+
+/* footer section styling */
+
+*{
+    padding:0;
+    margin: 0;
+    box-sizing: border-box;
+}
+ 
+footer{
+    background-color: #f2e5ff;
+    color: #f2e5ff;
+}
+
+.footerContainer{
+    width: 100%;
+    padding: 70px 30px 20px;
+}
+
+.socialIcons{
+    display: flex;
+    justify-content: center;
+    background-color: #ff11df;
+}
+
+.socialIcons a{
+    text-decoration: none;
+    padding: 10px;
+    background-color: #fff;
+    margin: 10px;
+    border-radius: 50%;
+}
+
+.socialIcons a i{
+    font-size: 2rem;
+    color: black;
+    opacity: 0.9;
+}
+
+.socialIcons a:hover{
+    background-color: #00a6ff;
+    transition: 0.5s;
+}
+
+.socialIcons a:hover i{
+    color: #fff;
+    transition: 0.5s;
+}
+
+.footerBottom{
+    background-color: #ff11df;
+    padding: 20px;
+    text-align: center;
+}
+
+.footerBottom p{
+    color: #fff;
+}
+
+.footerBottom p span{
+    color: #000;
+    font-size: 27px;
+    font-weight: 20px;
+}
+
+.designer{
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;
+    margin: 0px 5px;
+}
+
+/* responsive media query start */
+@media (max-width: 1104px) {
+    .about .about-content .left img{
+        height: 350px;
+        width: 350px;
+    }
+}
+
+@media (max-width: 991px) {
+    .max-width{
+        padding: 0 50px;
+    }
+}
+@media (max-width: 947px){
+    .menu-btn{
+        display: block;
+        z-index: 999;
+    }
+    .menu-btn i.active:before{
+        content: "\f00d";
+    }
+    .navbar .menu{
+        position: fixed;
+        height: 100vh;
+        width: 100%;
+        left: -100%;
+        top: 0;
+        background: #ff11df;
+        text-align: center;
+        padding-top: 80px;
+        transition: all 0.3s ease;
+    }
+    .navbar .menu.active{
+        left: 0;
+    }
+    .navbar .menu li{
+        display: block;
+    }
+    .navbar .menu li a{
+        display: inline-block;
+        margin: 20px 0;
+        font-size: 25px;
+    }
+    .home .home-content .text-2{
+        font-size: 100px;
+    }
+    .home .home-content .text-1{
+        font-size: 35px;
+    }
+    .home .home-content a{
+        font-size: 23px;
+        padding: 10px 30px;
+    }
+    .max-width{
+        max-width: 930px;
+    }
+    .about .about-content .column{
+        width: 100%;
+    }
+    .about .about-content .left{
+        display: flex;
+        justify-content: center;
+        margin: 0 auto 60px;
+    }
+    .about .about-content .right{
+        flex: 100%;
+    }
+}
+
+@media (max-width: 690px) {
+    .max-width{
+        padding: 0 23px;
+    }
+    .home .home-content .text-2{
+        font-size: 60px;
+    }
+    .home .home-content .text-3{
+        font-size: 32px;
+    }
+    .home .home-content a{
+        font-size: 20px;
+    }
+    .gallery .gallery-content{
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+    .home .home-content .text-2{
+        font-size: 50px;
+    }
+    .home .home-content .text-3{
+        font-size: 27px;
+    }
+    .about .about-content .right .text{
+        font-size: 19px;
+    }
+    .contact .right form {
+        flex-direction: column;
+    }
+    .contact .right form .name,
+    .contact .right form .email{
+        margin: 0;
+    }
+    .right form .error-box{
+       width: 150px;
+    }
+    .scroll-up-btn{
+        right: 15px;
+        bottom: 15px;
+        height: 38px;
+        width: 35px;
+        font-size: 23px;
+        line-height: 38px;
+    }
+}
